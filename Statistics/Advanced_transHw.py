@@ -9,7 +9,7 @@ df.head(5)
 df.isnull().sum()
 
 
-for col in ['Name','Author','Genre']:
+for col in ['Name','Author','Genre']:   
     print(df[col].value_counts(normalize=True).head(10)*100,'\n')
 
 
