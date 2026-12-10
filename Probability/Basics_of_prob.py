@@ -62,3 +62,26 @@ print('Probability of getting an even number: ',prob_of_even)
 
 
 
+#EXTRAS
+
+
+choice = random.randint(1,6)
+if choice % 2 ==0:
+    print('Even')
+else:
+    print('Odd')
+
+count = 0
+for i in range(10):
+    res= random.choice(['Head','Tail'])
+    if res == "Head":
+        count +=1 
+print('Count: ',count)
+
+number = random.randint(1,10)
+input = int(input('Enter a number bw 1 to 10: '))
+
+if input == number:
+    print('Correct Guess!!')
+else:
+    print('OOPSS!! Try Again!! The number was: ',number)
