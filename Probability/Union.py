@@ -35,7 +35,7 @@ def prob_a_or_b(a,b,all_letters):
     prob_b = len(b)/len(all_letters)
     intersection = a.intersection(b)
     prob_inter = len(intersection)/len(all_letters)
-    return prob_a+prob_b-prob_inter
+    return (prob_a+prob_b-prob_inter)
 
 vowels = {'A','E','I','O','U'}
 first_half = {'A','B','C','D','E','F','G','H','I','J','K','L','M'}
@@ -87,7 +87,7 @@ multiples_of_3 = {3,6,9}
 
 intersection = multiples_of_2.intersection(multiples_of_3)
 
-prob = len(multiples_of_2) + len(multiples_of_3)-len(intersection)/len(numbers)
+prob = (len(multiples_of_2) + len(multiples_of_3)-len(intersection))/len(numbers)
 
 print('Probability: ',prob)
     

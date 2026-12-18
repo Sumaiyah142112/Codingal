@@ -1,0 +1,102 @@
+def find_prob(a,b):
+    if a ==1:
+        prob_a = 0.2
+        if b == 1:
+            prob_bga = 0.85
+        elif b == 2:
+            prob_bga = 0.15
+        else:
+            print("Invalid Choice")
+
+        prob_a_and_b = prob_a * prob_bga
+        print("Probability of b given a: ",prob_bga)
+        print('Probability of both the events occuring: ',prob_a_and_b)
+
+    elif a ==2:
+            prob_a = 0.8
+            if b == 1:
+                prob_bga = 0.02
+            elif b == 2:
+                prob_bga = 0.98
+            else:
+                print("Invalid Choice")
+    
+            prob_a_and_b = prob_a * prob_bga
+            print("Probability of b given a: ",prob_bga)
+            print('Probability of both the events occuring: ',prob_a_and_b)
+
+    else:
+        print('Invalid Choice')
+
+    print("Let's calculate probability. Plz enter a valid choice. ")
+    print('Person has strep throat? \n 1.Yes \n 2. No')
+    a = int(input('Enter your choice (1/2): '))
+    print('Person has test Positive? \n 1.Yes 2. No')
+    b = int(input('Enter your choice (1/2): '))
+    print("PRobabilities of a and b: ")
+    find_prob(a,b)
+
+prob_strep_throat = 0.2
+
+
+def find_prob(d,t):
+    if d == 1:
+        prob_d = 0.05
+        if t == 1:
+            prob_t_given_d = 0.90
+        elif t==2:
+            prob_t_given_d = 0.10
+        else:
+            print('Invalid Test Choice')
+            return
+        joint_prob = prob_d*prob_t_given_d
+
+        print('Probability of test given disease: ',prob_t_given_d)
+        print('Joint Prob(Test & Disease): ',joint_prob)
+    
+    elif d == 2:
+            prob_d = 0.95
+            if t == 1:
+                prob_t_given_d = 0.10
+            elif t==2:
+                prob_t_given_d = 0.90
+            else:
+                print('Invalid Test Choice')
+                return
+            joint_prob = prob_d*prob_t_given_d
+    
+            print('Probability of test given disease: ',prob_t_given_d)
+            print('Joint Prob(Test & Disease): ',joint_prob)
+
+    else:
+        print('Invalid Disease Choice')
+        return
+
+    def bayes_theorem():
+        p_d = 0.05
+        p_not_d = 0.95
+        p_pos_given_d = 0.90
+        p_pos_given_not_d = 0.10
+
+        p_positive = (p_d*p_pos_given_d)+ (p_not_d*p_pos_given_not_d)
+        p_d_given_positive = (p_pos_given_d*p_d)/p_positive
+        print("\nUsing Bayes Thorem")
+        print("Prob of having disease after testing positive: ")
+        print(p_d_given_positive)
+
+print('Medical Test Probability Calculator\n')
+
+print('Does this person Have Disease?')
+print('1.Yes')
+print('2.No')
+d= int(input("Enter Choice(1/2): "))
+print('Test Result?')
+print('1.Positive')
+print('2.Negative')
+t= int(input("Enter Choice(1/2): "))
+
+print('\nResult')
+find_prob(d,t)
+bayes_theorem()
+                                
+    
