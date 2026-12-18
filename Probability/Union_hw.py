@@ -4,9 +4,9 @@ robotics ={3,4,5,6,7}
 drama = {8,9,10}
 
 print("Students in Chess or Robotics: ",chess.union(robotics))
-print("Students in Chess or Robotics: ",chess.intersection(robotics))
+print("Students in Chess And Robotics: ",chess.intersection(robotics))
 
-print('\nPart: Addition Rule: ')
+print('\nPart:2 Addition Rule: ')
 
 def p_chess_robotics():
     p_chess = len(chess)/len(all_students)
@@ -15,6 +15,10 @@ def p_chess_robotics():
     prob_intersection = len(intersection)/len(all_students)
     return p_chess+p_robotics-prob_intersection
 print('Probability of Chess OR Robotics: ',p_chess_robotics())
+
+p_from_union = len(chess.union(robotics)) / len(all_students)
+print("Counted from the union =", p_from_union)
+print("Match?", p_chess_robotics() == p_from_union)
 
 print('\nMutually Exclusive Events')
 
@@ -30,8 +34,8 @@ winning = 2
 total = 5
 
 p_put_back = winning/total
-print('\nProbability of winning if the ticket is put back: ',p_put_back,'\nIndependant events')
+print('\nProbability of winning if the ticket is put back: ',p_put_back,'\nIndependent events')
 
 p_Not_put_back = (winning-1)/(total-1)
-print('\nProbability of winning if the ticket is Not put back: ',p_Not_put_back,'\nDependant events')
+print('\nProbability of winning if the ticket is Not put back: ',p_Not_put_back,'\nDependent events')
 
