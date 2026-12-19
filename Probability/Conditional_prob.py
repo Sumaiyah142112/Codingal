@@ -5,15 +5,15 @@ def a_and_b(a,b):
             prob_dining = 0.75
         else:
             prob_dining = 0.25
-        print('Probability of a given b: ',prob_dining)
+        print('Probability of b given a: ',prob_dining)
 
-    if b == 2:
+    if a == 2:
         prob_student = 0.7
         if b == 1:
             prob_dining = 0.6
         else:
             prob_dining = 0.4
-        print('Probability of a given b: ',prob_dining)
+        print('Probability of b given a: ',prob_dining)
 
     prob_a_and_b = prob_student * prob_dining
     return round(prob_a_and_b,3)
@@ -28,7 +28,7 @@ b = int(input('Enter your choice(1/2): '))
 
 print('Here is the probability of both events occuring: ',a_and_b(a,b))
 
-
+##
 def prob_a_and_b(a,b,total):
     prob_a = orange/total
     prob_bga= blue/(total-1)
@@ -38,12 +38,12 @@ def prob_a_and_b(a,b,total):
 
 orange = int(input('Enter number of orange balls: '))
 blue = int(input('Enter number of blue balls: '))
-
 total = orange + blue
-
 print('Probability of 1st getting an orange ball and then a blue ball: ')
 print(prob_a_and_b(orange,blue,total))
 
+##
+##
 Rs = int(input('Enter the number of red shirts: '))
 Bs = int(input('Enter the number of red shirts: '))
 Ws = int(input('Enter the number of red shirts: '))
@@ -65,13 +65,15 @@ prob_a_without = Bs/total
 prob_b_given_a_without = Rs / (total-1)
 prob_a_and_b_without = prob_a_without *prob_b_given_a_without
 
-print('Probability that the second shirt is red given that the first shirt is blue: ')
+print('Probability that the second shirt is red given that the first shirt is blue(without replacement): ')
 print(round(prob_b_given_a_without,3))
 
 
 print('Probability that the second shirt is red and the first shirt is blue(without replacement): ')
 print(round(prob_a_and_b_without,3))
 
+
+##
 A = int(input('Enter number of Apples: '))
 O = int(input('Enter number of Orange: '))
 M = int(input('Enter number of Mango: '))
