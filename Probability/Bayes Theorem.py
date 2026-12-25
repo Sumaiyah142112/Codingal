@@ -1,3 +1,5 @@
+#Suppose that the following is true (this is shown in the first set of branches in the diagram): - 20 percent of the population has strep throat. - 80 percent of the population does not have strep throat. Now suppose that we test a bunch of people for strep throat. The possible results of these tests are shown in the next set of branches: - If a person has strep throat, there is an 85% chance their test will be positive and a 15% chance it will be negative. - If a person does not have strep throat, there is a 98% chance their test will be negative and a 2% chance it will be positive.
+
 def find_prob(a,b):
     if a ==1:
         prob_a = 0.2
@@ -36,7 +38,16 @@ def find_prob(a,b):
     print("PRobabilities of a and b: ")
     find_prob(a,b)
 
+
+
+#Suppose that the following is true (this is shown in the first set of branches in the diagram): - 20 percent of the population has strep throat. - 80 percent of the population does not have strep throat. Now suppose that we test a bunch of people for strep throat. The possible results of these tests are shown in the next set of branches: - If a person has strep throat, there is an 85% chance their test will be positive and a 15% chance it will be negative. - If a person does not have strep throat, there is a 98% chance their test will be negative and a 2% chance it will be positive. From previous experiment, we already know that probability of a positive test result given that the person has step throat is - 0.85 Find out the probability, if someone gets a positive result, what is the probability that they have strep throat?
 prob_strep_throat = 0.2
+prob_st_pos = 0.2*0.85
+prob_nst_pos = 0.8*0.02
+prob_pos = prob_st_pos+prob_nst_pos
+prob_ps_given_st= 0.85
+prob_result = (prob_strep_throat*prob_ps_given_st)/prob_pos
+print('Probability of person having strep throat is: ',round((prob_result),3))
 
 
 def find_prob(d,t):
@@ -72,18 +83,6 @@ def find_prob(d,t):
         print('Invalid Disease Choice')
         return
 
-    def bayes_theorem():
-        p_d = 0.05
-        p_not_d = 0.95
-        p_pos_given_d = 0.90
-        p_pos_given_not_d = 0.10
-
-        p_positive = (p_d*p_pos_given_d)+ (p_not_d*p_pos_given_not_d)
-        p_d_given_positive = (p_pos_given_d*p_d)/p_positive
-        print("\nUsing Bayes Thorem")
-        print("Prob of having disease after testing positive: ")
-        print(p_d_given_positive)
-
 print('Medical Test Probability Calculator\n')
 
 print('Does this person Have Disease?')
@@ -97,6 +96,32 @@ t= int(input("Enter Choice(1/2): "))
 
 print('\nResult')
 find_prob(d,t)
+
+def bayes_theorem():
+        p_d = 0.05
+        p_not_d = 0.95
+        p_pos_given_d = 0.90
+        p_pos_given_not_d = 0.10
+
+        p_positive = (p_d*p_pos_given_d)+ (p_not_d*p_pos_given_not_d)
+        p_d_given_positive = (p_pos_given_d*p_d)/p_positive
+        print("\nUsing Bayes Thorem")
+        print("Prob of having disease after testing positive: ")
+        print(p_d_given_positive)
+
+
 bayes_theorem()
                                 
-    
+
+import numpy as np
+
+
+die_sides = int(input("enter number of sides for dice (6/12) : "))
+die = range(1, die_sides)
+
+
+num_rolls = int(input("Enter number of times you want to roll the dice : "))
+
+
+results = np.random.choice(die, size = num_rolls, replace = True)
+print(results)
