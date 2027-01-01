@@ -26,7 +26,8 @@ print('Prob of recieving more than 20 calls: ',round(prob3,3))
 prob4 = stats.poisson.cdf(21,lambda_value)-stats.poisson.cdf(16,lambda_value)
 print('Prob of recieving bw 17 to 21 calls: ',round(prob4,4))
 
-
+#A bank receives on average 9 customers per hour. Find:
+# Probability of exactly 7 customers.Probability of at most 12 customers.Probability of more than 15 customers.
 
 lambda_value = 9
 prob1 = stats.poisson.pmf(7,lambda_value)
@@ -38,8 +39,9 @@ print(round(prob2,4))
 prob3= stats.poisson.cdf(15,lambda_value)
 print(round(prob3,4))
 
-
-
+#** Binomial Distribution** A player shoots 10 free throws. Probability of scoring each shot is 0.6. Find:
+# Probability of exactly 6 successful shots.
+# Probability of at most 8 successful shots.
 
 n = 10
 p = 0.6
@@ -58,7 +60,7 @@ print(round(prob1,4))
 prob2 = stats.poisson.cdf(5,lambda_value)-stats.poisson.cdf(0,lambda_value)
 print(round(prob2,4))
 
-# : https://colab.research.google.com/drive/1nkpe23HHoKUeqXpy35l_MF9yM-RzgoFV?usp=sharing
+# : https://colab.research.google.com/drive/1nkpe23HHoKUeqXpy35l_MF9yM-RzgoFV#scrollTo=02fvS0jRQDlS 
 # : https://colab.research.google.com/drive/1of-bYMdidB8SxSMKqkl44uaiTSisQk2C?usp=sharing
 
 
